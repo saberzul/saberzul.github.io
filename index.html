@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Saber Zulqarnain — Developer</title>
-<meta name="description" content="Saber Zulqarnain · Developer">
+<meta name="description" content="Saber Zulqarnain · Full-Stack Developer · Tokyo">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Saber Zulqarnain — Full-Stack Developer">
+<meta property="og:description" content="Digital business card: contact, social links, projects and QR code.">
+<meta property="og:url" content="https://saberzul.github.io">
 <meta name="author" content="Saber Zulqarnain (zuldev)">
 <meta name="theme-color" content="#fde8ef">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,9 +38,9 @@
     "ja": "サベル・ズルカルナイン"
   },
   "title": {
-    "fa": "توسعه‌دهنده",
-    "en": "Developer",
-    "ja": "開発者"
+    "fa": "توسعه‌دهندهٔ فول‌استک",
+    "en": "Full-Stack Developer",
+    "ja": "フルスタック開発者"
   },
   "company": {
     "fa": "",
@@ -68,16 +72,17 @@
   "projects": [
     {
       "name": {
-        "fa": "کارت‌های هوشمند",
-        "en": "Smart Cards",
-        "ja": "スマートカード"
+        "fa": "کارت ویزیت دیجیتال هوشمند",
+        "en": "Smart Digital Business Card",
+        "ja": "スマートデジタル名刺"
       },
       "desc": {
         "fa": "کارت ویزیت دیجیتال چندزبانه",
         "en": "Multilingual digital business card",
         "ja": "多言語デジタル名刺"
       },
-      "url": "https://saberzul.github.io"
+      "url": "https://saberzul.github.io",
+      "icon": "fa-solid fa-id-card"
     },
     {
       "name": {
@@ -90,7 +95,8 @@
         "en": "Cloud platform for currency exchange offices",
         "ja": "両替所向けクラウド管理プラットフォーム"
       },
-      "url": "https://smsarafy.com"
+      "url": "https://smsarafy.com",
+      "icon": "fa-solid fa-coins"
     },
     {
       "name": {
@@ -103,7 +109,8 @@
         "en": "Multipurpose RTL WordPress theme",
         "ja": "RTL対応の多目的WordPressテーマ"
       },
-      "url": "https://github.com/saberzul/arya-them-releases"
+      "url": "https://github.com/saberzul/arya-them-releases",
+      "icon": "fa-brands fa-wordpress"
     }
   ]
 }
@@ -320,6 +327,23 @@ html[dir="ltr"] .card-top img{--logo-pos:left}
 html[dir="rtl"] .proj .go{transform:scaleX(-1)}
 .empty{margin:0;padding:var(--space-4);text-align:center;color:var(--c-muted);font-size:var(--text-s)}
 
+/* social: a tidy wrapping grid (no hidden horizontal scroll) */
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:18px 6px;overflow:visible;scroll-snap-type:none;padding:6px 0 2px;margin:0;-webkit-mask-image:none;mask-image:none}
+.soc{width:auto;justify-self:center;animation:fadeUp .45s var(--ease) both}
+.soc:nth-child(2){animation-delay:.05s}.soc:nth-child(3){animation-delay:.1s}.soc:nth-child(4){animation-delay:.15s}.soc:nth-child(5){animation-delay:.2s}.soc:nth-child(6){animation-delay:.25s}
+.soc span:last-child{letter-spacing:.01em}
+.proj{box-shadow:var(--shadow-1)}
+.proj:hover{box-shadow:var(--shadow-2)}
+/* QR tab */
+.qrpanel{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);padding:var(--space-2) 0 var(--space-1)}
+.qrpanel-tile{position:relative;width:min(100%,264px);aspect-ratio:1;padding:18px;border-radius:var(--radius-xl);background:#fff;box-shadow:var(--shadow-3),0 0 0 1px var(--c-line),0 0 0 6px var(--c-primary-soft)}
+.qrpanel-tile svg{width:100%;height:100%;display:block}
+.qrpanel-hint{margin:0;color:var(--c-ink-2);font-size:var(--text-s);font-weight:600;text-align:center}
+.qrpanel-url{max-width:100%;padding:5px 14px;border-radius:var(--radius-pill);background:var(--c-surface-2);color:var(--c-muted);font-family:var(--font-en);font-size:var(--text-xs);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrpanel-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);width:100%;margin-top:var(--space-1)}
+.qrpanel-actions .btn{flex:1 1 150px;max-width:230px}
+.btn.primary{background:var(--c-primary);color:var(--c-on-primary);box-shadow:var(--shadow-primary)}
+@media screen and (max-width:480px){.tabs{gap:3px;padding:4px}.tab{padding:0 13px;gap:6px}.tab .chev{display:none}}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;text-align:center;color:var(--c-muted);font-size:var(--text-xs);margin-top:var(--space-2)}
 .foot b{color:var(--c-primary);font-family:var(--font-en);font-weight:800;letter-spacing:.02em}
 .foot .sep{opacity:.5}
@@ -417,9 +441,21 @@ html[dir="rtl"] .idrow{padding:6px 14px 6px 6px}
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" type="button" data-tab="social" aria-controls="panel-social"><i class="fa-solid fa-share-nodes"></i><span></span><i class="fa-solid fa-chevron-down chev"></i></button>
     <button class="tab" type="button" data-tab="projects" aria-controls="panel-projects"><i class="fa-solid fa-folder-open"></i><span></span><b class="count" id="projCount">0</b><i class="fa-solid fa-chevron-down chev"></i></button>
+    <button class="tab" type="button" data-tab="qr" aria-controls="panel-qr"><i class="fa-solid fa-qrcode"></i><span></span><i class="fa-solid fa-chevron-down chev"></i></button>
   </div>
   <section class="panel" id="panel-social" role="region" hidden><div class="social" id="social"></div></section>
   <section class="panel" id="panel-projects" role="region" hidden><ul class="projects" id="projects"></ul></section>
+  <section class="panel" id="panel-qr" role="region" hidden>
+    <div class="qrpanel">
+      <div class="qrpanel-tile" id="qrBig"></div>
+      <p class="qrpanel-hint" id="qrHint"></p>
+      <code class="qrpanel-url ltr" id="qrUrl"></code>
+      <div class="qrpanel-actions">
+        <button class="btn primary" id="qrDl" type="button"><i class="fa-solid fa-download"></i><span></span></button>
+        <button class="btn" id="qrSh" type="button"><i class="fa-solid fa-share-nodes"></i><span></span></button>
+      </div>
+    </div>
+  </section>
 
   <footer class="foot" id="foot"></footer>
 </main>
@@ -492,9 +528,9 @@ html[dir="rtl"] .idrow{padding:6px 14px 6px 6px}
   const LANGS = { fa: { label: 'فا', dir: 'rtl' }, en: { label: 'EN', dir: 'ltr' }, ja: { label: '日本', dir: 'ltr' } };
   const THEMES = ['sakura', 'christmas', 'newyear', 'modern'];
   const T = {
-    fa: { social: 'شبکه‌های اجتماعی', projects: 'پروژه‌ها', scanPage: 'اسکن کنید', scanVcard: 'ذخیرهٔ مخاطب', theme: 'طرح', vcf: 'ذخیرهٔ مخاطب', share: 'اشتراک‌گذاری', print: 'چاپ کارت', copy: 'کپی', copied: 'کپی شد', openLine: 'افزودن در LINE', close: 'بستن', noSocial: 'هنوز شبکهٔ اجتماعی‌ای اضافه نشده است.', noProjects: 'هنوز پروژه‌ای اضافه نشده است.', linkCopied: 'لینک کارت کپی شد', themes: { sakura: 'ساکورا', christmas: 'کریسمس', newyear: 'سال نو', modern: 'مدرن' }, net: { youtube: 'یوتیوب', instagram: 'اینستاگرام', tiktok: 'تیک‌تاک', github: 'گیت‌هاب', linkedin: 'لینکدین', line: 'لاین' } },
-    en: { social: 'Social', projects: 'Projects', scanPage: 'Scan me', scanVcard: 'Save contact', theme: 'Design', vcf: 'Save contact', share: 'Share', print: 'Print card', copy: 'Copy', copied: 'Copied', openLine: 'Add on LINE', close: 'Close', noSocial: 'No social links yet.', noProjects: 'No projects yet.', linkCopied: 'Card link copied', themes: { sakura: 'Sakura', christmas: 'Christmas', newyear: 'New Year', modern: 'Modern' }, net: { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', github: 'GitHub', linkedin: 'LinkedIn', line: 'LINE' } },
-    ja: { social: 'SNS', projects: 'プロジェクト', scanPage: 'スキャン', scanVcard: '連絡先を保存', theme: 'デザイン', vcf: '連絡先を保存', share: '共有', print: '名刺を印刷', copy: 'コピー', copied: 'コピーしました', openLine: 'LINEで追加', close: '閉じる', noSocial: 'SNSリンクはまだありません。', noProjects: 'プロジェクトはまだありません。', linkCopied: 'リンクをコピーしました', themes: { sakura: '桜', christmas: 'クリスマス', newyear: 'お正月', modern: 'モダン' }, net: { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', github: 'GitHub', linkedin: 'LinkedIn', line: 'LINE' } },
+    fa: { social: 'شبکه‌های اجتماعی', projects: 'پروژه‌ها', scanPage: 'اسکن کنید', scanVcard: 'ذخیرهٔ مخاطب', theme: 'طرح', vcf: 'ذخیرهٔ مخاطب', share: 'اشتراک‌گذاری', print: 'چاپ کارت', qr: 'کد QR', qrHint: 'با اسکن این کد، دیگران مستقیم این صفحه را باز می‌کنند', qrDownload: 'دانلود QR', qrShare: 'اشتراک‌گذاری', qrSaved: 'QR ذخیره شد', copy: 'کپی', copied: 'کپی شد', openLine: 'افزودن در LINE', close: 'بستن', noSocial: 'هنوز شبکهٔ اجتماعی‌ای اضافه نشده است.', noProjects: 'هنوز پروژه‌ای اضافه نشده است.', linkCopied: 'لینک کارت کپی شد', themes: { sakura: 'ساکورا', christmas: 'کریسمس', newyear: 'سال نو', modern: 'مدرن' }, net: { youtube: 'یوتیوب', instagram: 'اینستاگرام', tiktok: 'تیک‌تاک', github: 'گیت‌هاب', linkedin: 'لینکدین', line: 'لاین' } },
+    en: { social: 'Social', projects: 'Projects', scanPage: 'Scan me', scanVcard: 'Save contact', theme: 'Design', vcf: 'Save contact', share: 'Share', print: 'Print card', qr: 'QR code', qrHint: 'Scan to open this page', qrDownload: 'Download QR', qrShare: 'Share', qrSaved: 'QR saved', copy: 'Copy', copied: 'Copied', openLine: 'Add on LINE', close: 'Close', noSocial: 'No social links yet.', noProjects: 'No projects yet.', linkCopied: 'Card link copied', themes: { sakura: 'Sakura', christmas: 'Christmas', newyear: 'New Year', modern: 'Modern' }, net: { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', github: 'GitHub', linkedin: 'LinkedIn', line: 'LINE' } },
+    ja: { social: 'SNS', projects: 'プロジェクト', scanPage: 'スキャン', scanVcard: '連絡先を保存', theme: 'デザイン', vcf: '連絡先を保存', share: '共有', print: '名刺を印刷', qr: 'QRコード', qrHint: 'スキャンするとこのページが開きます', qrDownload: 'QRをダウンロード', qrShare: '共有', qrSaved: 'QRを保存しました', copy: 'コピー', copied: 'コピーしました', openLine: 'LINEで追加', close: '閉じる', noSocial: 'SNSリンクはまだありません。', noProjects: 'プロジェクトはまだありません。', linkCopied: 'リンクをコピーしました', themes: { sakura: '桜', christmas: 'クリスマス', newyear: 'お正月', modern: 'モダン' }, net: { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', github: 'GitHub', linkedin: 'LinkedIn', line: 'LINE' } },
   };
   const NETS = {
     youtube:   { icon: 'fa-youtube',    base: 'https://www.youtube.com/@' },
@@ -663,7 +699,7 @@ html[dir="rtl"] .idrow{padding:6px 14px 6px 6px}
   }
 
   function renderTabs() {
-    const items = Object.keys(NETS).filter((k) => socialUrl(k, D.social?.[k]));
+    const items = ['linkedin', 'github', 'line', 'instagram', 'youtube', 'tiktok'].filter((k) => k === 'line' || socialUrl(k, D.social?.[k]));
     const hasLine = !!(D.line?.id || D.line?.url || D.line?.qr);
     const projects = (D.projects || []).filter((p) => pick(p.name) || p.url);
 
@@ -677,17 +713,15 @@ html[dir="rtl"] .idrow{padding:6px 14px 6px 6px}
     $('projCount').textContent = String(projects.length);
 
     const soc = $('social'); soc.replaceChildren();
-    items.forEach((k) => soc.append(h('a', { class: 'soc', 'data-k': k, href: socialUrl(k, D.social[k]), target: '_blank', rel: 'noopener noreferrer', 'aria-label': tr('net')[k] },
+    items.forEach((k) => k === 'line' ? (hasLine && soc.append(h('button', { type: 'button', class: 'soc', 'data-k': 'line', 'aria-label': tr('net').line, onclick: openLine }, h('span', { class: 'ico' }, fa('fa-brands fa-line')), h('span', { text: tr('net').line })))) : soc.append(h('a', { class: 'soc', 'data-k': k, href: socialUrl(k, D.social[k]), target: '_blank', rel: 'noopener noreferrer', 'aria-label': tr('net')[k] },
       h('span', { class: 'ico' }, fa('fa-brands ' + NETS[k].icon)), h('span', { text: tr('net')[k] }))));
-    if (hasLine) soc.append(h('button', { type: 'button', class: 'soc', 'data-k': 'line', 'aria-label': tr('net').line, onclick: openLine },
-      h('span', { class: 'ico' }, fa('fa-brands fa-line')), h('span', { text: tr('net').line })));
-    if (!items.length && !hasLine) soc.append(h('p', { class: 'empty', text: tr('noSocial') }));
+    if (!soc.children.length) soc.append(h('p', { class: 'empty', text: tr('noSocial') }));
 
     const ul = $('projects'); ul.replaceChildren();
     projects.forEach((p) => {
       const desc = pick(p.desc);
       ul.append(h('li', {}, h('a', { class: 'proj', href: p.url || '#', target: '_blank', rel: 'noopener noreferrer' },
-        h('span', { class: 'ptile' }, fa(/github\.com/i.test(p.url || '') ? 'fa-brands fa-github' : 'fa-solid fa-cube')),
+        h('span', { class: 'ptile' }, fa(p.icon || (/github\.com/i.test(p.url || '') ? 'fa-brands fa-github' : 'fa-solid fa-cube'))),
         h('span', { class: 'ptext' }, h('b', { text: pick(p.name) || prettyUrl(p.url) }), desc ? h('small', { text: desc }) : h('small', { class: 'ltr', text: prettyUrl(p.url) })),
         fa('fa-solid fa-arrow-up-right-from-square go'))));
     });
@@ -700,7 +734,43 @@ html[dir="rtl"] .idrow{padding:6px 14px 6px 6px}
       h('span', {}, madeBy + ' ', h('b', { class: 'ltr', title: 'Saber Zulqarnain', text: 'zuldev' })));
   }
 
-  function render() { renderShell(); renderCard(); renderTabs(); renderFx(); }
+  /* ── QR tab: big code, PNG download, share ─────────────────────────── */
+  const shareUrl = () => pageUrl() || location.href;
+  function qrCanvas(text, px) {
+    if (!text || typeof window.qrcode !== 'function') return null;
+    window.qrcode.stringToBytes = (s) => Array.from(new TextEncoder().encode(s));
+    let q; try { q = window.qrcode(0, 'M'); q.addData(text, 'Byte'); q.make(); } catch (e) { return null; }
+    const n = q.getModuleCount(), quiet = 4, cell = Math.max(1, Math.floor(px / (n + quiet * 2))), size = cell * (n + quiet * 2);
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, size, size); g.fillStyle = '#111111';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + quiet) * cell, (r + quiet) * cell, cell, cell);
+    return c;
+  }
+  const qrBlob = () => new Promise((res) => { const c = qrCanvas(shareUrl(), 1200); c ? c.toBlob(res, 'image/png') : res(null); });
+  const qrFileName = () => ((D.name?.en || pick(D.name) || 'card').trim().replace(/[\\/:*?"<>|\s]+/g, '-')) + '-QR.png';
+  function renderQrPanel() {
+    $('qrBig').replaceChildren(qrSvg(shareUrl()) || fa('fa-solid fa-qrcode'));
+    $('qrHint').textContent = tr('qrHint');
+    $('qrUrl').textContent = prettyUrl(shareUrl());
+    $('qrDl').querySelector('span').textContent = tr('qrDownload');
+    $('qrSh').querySelector('span').textContent = tr('qrShare');
+  }
+  $('qrDl').addEventListener('click', async () => {
+    const b = await qrBlob(); if (!b) return;
+    const a = h('a', {}); a.href = URL.createObjectURL(b); a.download = qrFileName();
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast(tr('qrSaved'));
+  });
+  $('qrSh').addEventListener('click', async () => {
+    const url = shareUrl(), b = await qrBlob();
+    if (b && navigator.canShare) {
+      const f = new File([b], qrFileName(), { type: 'image/png' });
+      if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: document.title, text: url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    }
+    if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    copy(url);
+  });
+
+  function render() { renderShell(); renderCard(); renderTabs(); renderQrPanel(); renderFx(); }
 
   /* ── seasonal effect layer ────────────────────────────────────────── */
   let fxFor = '';
@@ -802,7 +872,7 @@ html[dir="rtl"] .idrow{padding:6px 14px 6px 6px}
   lang = pickLang(); theme = pickTheme();
   render();
   // the QR library loads deferred; draw the QR as soon as it is there
-  if (typeof window.qrcode !== 'function') window.addEventListener('load', () => renderCard(), { once: true });
+  if (typeof window.qrcode !== 'function') window.addEventListener('load', () => { renderCard(); renderQrPanel(); }, { once: true });
 })();
 </script>
 </body>
